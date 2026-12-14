@@ -84,8 +84,9 @@ const body = [
 ].filter(Boolean).join('\n');
 
 const tpl = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'template.html'), 'utf8');
+const cleanTitle = (title || '').replace(/^x\s*queue\s*[\u2014\u2013-]\s*/i, '').trim() || title || 'X queue';
 const html = tpl
-  .replace(/\{\{DATE\}\}/g, esc(title || 'X queue'))
+  .replace(/\{\{DATE\}\}/g, esc(cleanTitle))
   .replace(/\{\{RULE\}\}/g, esc(rule || 'One specific line. No pitch, no link.'))
   .replace(/\{\{BODY\}\}/g, body);
 
